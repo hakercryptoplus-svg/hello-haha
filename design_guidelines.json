@@ -1,0 +1,120 @@
+{
+  "identity": {
+    "persona": "E1",
+    "mission": "Create a calculator that feels like a piece of high-end audio equipment or a cyberpunk deck. Fusion of Swiss precision and Neumorphic tactile feel.",
+    "principles": [
+      "Fusion: Swiss Grid + Soft Clayomorphism",
+      "Emotion: Satisfying, Tactile, Precise",
+      "Content: The numbers are the hero. High contrast display.",
+      "Zoom: Big, tappable controls.",
+      "Negative Space: The calculator body should breathe."
+    ]
+  },
+  "typography": {
+    "primary_font": "Manrope",
+    "secondary_font": "JetBrains Mono",
+    "scale": {
+      "display": "text-6xl md:text-7xl tracking-tighter font-light",
+      "button": "text-2xl font-medium",
+      "label": "text-xs tracking-widest uppercase text-muted-foreground"
+    },
+    "instructions": "Use JetBrains Mono exclusively for the result display to give it a technical, precise feel. Use Manrope for all button labels."
+  },
+  "colors": {
+    "palette": {
+      "background": "#09090b",
+      "surface": "#18181b",
+      "surface_highlight": "#27272a",
+      "text_primary": "#fafafa",
+      "text_secondary": "#a1a1aa",
+      "accent_primary": "#f43f5e",
+      "accent_secondary": "#06b6d4",
+      "border": "#27272a"
+    },
+    "usage": {
+      "app_bg": "bg-[#09090b]",
+      "calculator_body": "bg-[#18181b]",
+      "display_bg": "bg-[#09090b]",
+      "button_default": "bg-[#27272a] hover:bg-[#3f3f46] text-white",
+      "button_accent": "bg-[#f43f5e] hover:bg-[#e11d48] text-white shadow-[0_0_15px_rgba(244,63,94,0.4)]",
+      "button_secondary": "bg-[#06b6d4] hover:bg-[#0891b2] text-white",
+      "button_function": "bg-[#3f3f46] hover:bg-[#52525b] text-white"
+    }
+  },
+  "layout": {
+    "structure": "Flex column centered on screen. The calculator is a central card.",
+    "grid": "grid grid-cols-4 gap-4 p-6",
+    "spacing": {
+      "container_padding": "p-8",
+      "button_padding": "p-4",
+      "display_padding": "p-8"
+    },
+    "border_radius": {
+      "container": "rounded-3xl",
+      "button": "rounded-2xl",
+      "display": "rounded-xl"
+    }
+  },
+  "components": {
+    "Display": {
+      "style": "bg-[#09090b] text-right text-white font-mono rounded-xl shadow-[inset_0_2px_4px_rgba(0,0,0,0.6)] border border-white/5 mb-6 overflow-hidden",
+      "text_style": "text-6xl font-light tracking-tight"
+    },
+    "Button": {
+      "base": "h-20 w-full flex items-center justify-center rounded-2xl transition-all duration-200 active:scale-95 shadow-[0_4px_0_0_rgba(0,0,0,0.3)] active:shadow-none active:translate-y-[4px]",
+      "variants": {
+        "default": "bg-[#27272a] text-white hover:bg-[#3f3f46]",
+        "action": "bg-[#f43f5e] text-white hover:bg-[#e11d48]",
+        "secondary": "bg-[#3f3f46] text-emerald-400 hover:bg-[#52525b]"
+      }
+    },
+    "Container": {
+      "style": "max-w-sm w-full bg-[#18181b] rounded-3xl shadow-2xl border border-white/10 relative overflow-hidden"
+    }
+  },
+  "visual_enhancers": {
+    "shadows": "Use 'hard' shadows for buttons to create a physical keycap feel. Use inset shadows for the display.",
+    "gradients": "Subtle linear gradient on the calculator body: bg-gradient-to-b from-[#18181b] to-[#09090b].",
+    "borders": "1px solid border-white/5 on all buttons to define edges in dark mode.",
+    "noise": "Add a subtle noise texture overlay on the background if possible (opacity 0.02)."
+  },
+  "motion": {
+    "button_press": "scale: 0.95, y: 4",
+    "page_load": "opacity: 0 to 1, y: 20 to 0",
+    "display_update": "key: value change"
+  },
+  "accessibility": {
+    "contrast": "Ensure all text is at least WCAG AA compliant. The grey text on black buttons must be light enough.",
+    "focus_states": "Visible ring-2 ring-offset-2 ring-blue-500 on focus."
+  },
+  "instructions_to_main_agent": [
+    "Implement the calculator as a single component in App.js or a dedicated component.",
+    "Use the 'useReducer' hook for calculator logic to handle state transitions cleanly.",
+    "Ensure the display handles long numbers by scaling down font size or scrolling.",
+    "The buttons should have a '3D' feel using border-bottom or box-shadow that disappears on click.",
+    "Do not use the default 'shadcn' button styles directly; override them to match the 'Button' component specs above.",
+    "Add a subtle glow effect to the '=' button.",
+    "Ensure the layout is fully responsive; on very small screens, reduce button height."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy",
+    "Use glass-morphism effects with backdrop filters (12-24px blur)",
+    "You MUST NOT apply universal transition. Eg: transition: all. This results in breaking transforms. Always add transitions for specific interactive elements like button, input excluding transforms",
+    "You MUST NOT center align the app container, ie do not add .App { text-align: center; } in the css file. This disrupts the human natural reading flow of text",
+    "Always use modern button styles like pill-shaped, or sharp button with interaction animations & color relevant to the app style",
+    "NEVER: use AI assistant Emoji characters like 🤖🧠💭💡🔮🎯📚🎭🎬🎪🎉🎊🎁🎀🎂🍰🎈🎨🎰💰💵💳🏦💎🪙💸🤑📊📈📉💹🔢🏆🥇 etc for icons.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations. Static = dead.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Subtle grain textures, noise overlays, custom cursors, selection states, and loading animations: separates good from extraordinary.",
+    "Main agent relies on these image URLs. Missing categories (especially sponsor logos) = main agent will use placeholder text which is FORBIDDEN",
+    "Prioritize using pre-existing components from src/components/ui when applicable",
+    "Create new components that match the style and conventions of existing components when needed",
+    "Examine existing components to understand the project's component patterns before creating new ones",
+    "Components MUST use named exports (export const ComponentName = ...)",
+    "Pages MUST use default exports (export default function PageName() {...})",
+    "Use sonner for toasts",
+    "Sonner component are located in /app/src/components/ui/sonner.tsx"
+  ]
+}
